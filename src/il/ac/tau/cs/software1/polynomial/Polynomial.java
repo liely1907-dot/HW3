@@ -58,7 +58,17 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (n < this.arr_p.length){
+			this.arr_p[n] = c;
+		}
+		else {
+			double [] new_arr = new double[n+1];
+			new_arr[n] = c;
+			for (int i = 0; i < this.arr_p.length; i++){
+				new_arr[i] = arr_p[i];
+			}
+			this.arr_p = new_arr;
+		}
 	}
 
 	/*
@@ -67,8 +77,24 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		double[] res_co;
+		if (polynomial.arr_p.length > this.arr_p.length){
+			res_co = adds_helper(polynomial.arr_p, this.arr_p);
+		}
+		else{
+			res_co = adds_helper(this.arr_p, polynomial.arr_p);
+		}
+		Polynomial res = new Polynomial(res_co);
+
+		return res;
+	}
+	private double[] adds_helper(double[] arr_max, double[] arr_min){
+		double[] res = arr_max.clone();
+		for (int i = 0; i < arr_min.length; i++){
+			res[i] += arr_min[i];
+		}
+		return res;
+		
 	}
 
 	/*
@@ -77,16 +103,23 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] res_co = this.arr_p.clone();
+		for (int i = 0; i < res_co.length; i++){
+			res_co[i] *= a;
+		}
+		Polynomial res = new Polynomial(res_co);
+		return res;
 	}
 
 	/*
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double res = 0.0;
+		for (int i = 0; i < this.getDegree() + 1; i++){
+			res += this.arr_p[i] * Math.pow(x, i);
+		}
+		return res;
 	}
 
 	/*
