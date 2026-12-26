@@ -130,8 +130,13 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if (this.arr_p.length <= 1) {return new Polynomial();}
+		double[] res_co = new double[this.arr_p.length-1];
+		for (int i = 0; i < res_co.length; i++){
+			res_co[i] = (i + 1) * this.arr_p[i+1];
+		}
+		Polynomial res = new Polynomial(res_co);
+		return res;
 	}
 
 	/*
@@ -140,7 +145,14 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+		Polynomial p_der1 = this.getFirstDerivation();
+		Polynomial p_der2 = p_der1.getFirstDerivation();
+		if (p_der1.computePolynomial(x) != 0){
+			return false;
+		}
+		if (p_der2.computePolynomial(x) == 0){
+				return false;
+		}
+		return true;
 	}
 }
